@@ -1,0 +1,178 @@
+/* =========================================
+   GRILLA PREMIUM DE PRODUCTOS (WHITE THEME)
+========================================= */
+
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    padding: 80px 5vw;
+    max-width: 1200px;
+    margin: 0 auto;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* CARD BLANCA MINIMALISTA */
+.grid-productos .card {
+    min-width: auto;
+    max-width: none;
+    background: #ffffff; /* Fondo blanco */
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 0;
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transform: none;
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Borde de cristal suave */
+.grid-productos .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    z-index: 3;
+    pointer-events: none;
+    transition: border-color 0.5s ease;
+}
+
+.grid-productos .card:hover::after {
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+.grid-productos .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+}
+
+/* IMAGEN Y EFECTO ZOOM */
+.grid-productos .card-image-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.grid-productos .card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.grid-productos .card:hover .card-image-wrapper img {
+    transform: scale(1.04);
+}
+
+/* OVERLAY CON DEGRADADO BLANCO */
+.grid-productos .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 35%;
+    z-index: 2;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    background: linear-gradient(
+        to top, 
+        rgba(255, 255, 255, 0.98) 35%, 
+        rgba(255, 255, 255, 0.85) 75%, 
+        rgba(255, 255, 255, 0) 100%
+    );
+    transition: background 0.5s ease;
+}
+
+.grid-productos .card:hover .overlay {
+    background: linear-gradient(
+        to top, 
+        rgba(255, 255, 255, 1) 40%, 
+        rgba(255, 255, 255, 0.9) 80%, 
+        rgba(255, 255, 255, 0) 100%
+    );
+}
+
+/* TEXTOS OSCUROS */
+.grid-productos .tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--premium-primary, #6366f1);
+    margin-bottom: 6px;
+    transform: translateY(10px);
+    opacity: 0.85;
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.grid-productos h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0f172a; /* Color oscuro para legibilidad */
+    margin: 0 0 16px 0;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    transform: translateY(10px);
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s;
+}
+
+/* BOTÓN CTA OSCURO */
+.grid-productos .cta-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 10px 22px;
+    border-radius: 50px;
+    border: none;
+    background: #0f172a; /* Contraste oscuro minimalista */
+    color: white;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s;
+}
+
+.grid-productos .card:hover .tag,
+.grid-productos .card:hover h2,
+.grid-productos .card:hover .cta-button {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.grid-productos .cta-button:hover {
+    background: var(--premium-accent, #4338ca);
+    transform: scale(1.02);
+}
+
+.grid-productos .cta-button svg {
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.grid-productos .cta-button:hover svg {
+    transform: translateX(4px);
+}
+
+/* ADAPTACIÓN MÓVILES */
+@media (max-width: 768px) {
+    .grid-productos .tag,
+    .grid-productos h2,
+    .grid-productos .cta-button {
+        transform: translateY(0);
+        opacity: 1;
+        transition-delay: 0s;
+    }
+}
